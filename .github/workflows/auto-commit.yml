@@ -1,0 +1,32 @@
+name: Auto Commit from ChatGPT
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Python (optional)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate or update files
+        run: |
+          # Example placeholder: replace with what you want me to generate later
+          echo "Hello from ChatGPT automation" > GENERATED.md
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "chatgpt-automation"
+          git config user.email "chatgpt@users.noreply.github.com"
+          git add .
+          git commit -m "Automated update from ChatGPT" || echo "No changes to commit"
+          git push
